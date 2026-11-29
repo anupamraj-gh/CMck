@@ -29,10 +29,13 @@ function getCustomerFieldErrors(customer: CustomerInfo): Partial<Record<keyof Cu
   if (!customer.mobileNumber.trim() || !/^\d{10}$/.test(customer.mobileNumber.replace(/\s/g, ''))) {
     errors.mobileNumber = 'Enter a valid 10-digit mobile number'
   }
+  return errors
+}
+
+function getAddressFieldErrors(customer: CustomerInfo): Partial<Record<keyof CustomerInfo, string>> {
+  const errors: Partial<Record<keyof CustomerInfo, string>> = {}
   if (!customer.address.trim()) errors.address = 'Please enter your delivery address'
-  if (!customer.pinCode.trim() || !/^\d{6}$/.test(customer.pinCode)) {
-    errors.pinCode = 'Enter a valid 6-digit PIN'
-  }
+  if (!customer.pinCode.trim() || !/^\d{6}$/.test(customer.pinCode)) errors.pinCode = 'Enter a valid 6-digit PIN'
   if (!customer.googleLocation?.trim()) {
     errors.googleLocation = 'Please choose your location on the map'
   } else if (!isWithinDeliveryArea(customer.googleLocation, customer.googleLocationDrivingDistanceMeters)) {
@@ -43,9 +46,25 @@ function getCustomerFieldErrors(customer: CustomerInfo): Partial<Record<keyof Cu
 
 function getDeliveryFieldErrors(delivery: DeliveryInfo): Partial<Record<keyof DeliveryInfo, string>> {
   const errors: Partial<Record<keyof DeliveryInfo, string>> = {}
-  if (!delivery.preferredDate) errors.preferredDate = 'Please choose a delivery date'
+  if (!delivery.preferredDate) {
+    errors.preferredDate = 'Please choose a delivery date'
+  } else {
+    const today = new Date()
+    const maxDeliveryDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7)
+    const maxDate = formatDateInputValue(maxDeliveryDate)
+    if (delivery.preferredDate > maxDate) {
+      errors.preferredDate = 'Please choose a date within the next 7 days'
+    }
+  }
   if (!delivery.preferredTime) errors.preferredTime = 'Please choose a delivery time'
   return errors
+}
+
+function formatDateInputValue(date: Date): string {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
 }
 
 export function CheckoutPage() {
@@ -79,10 +98,12 @@ export function CheckoutPage() {
   const deliveryCharge = getDeliveryCharge()
   const grandTotal = getGrandTotal()
 
-  const minDate = new Date().toISOString().split('T')[0]
+  const today = new Date()
+  const minDate = formatDateInputValue(today)
+  const maxDate = formatDateInputValue(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7))
 
   const validate = useCallback((): boolean => {
-    const newCustomerErrors = getCustomerFieldErrors(customer)
+    const newCustomerErrors = { ...getCustomerFieldErrors(customer), ...getAddressFieldErrors(customer) }
     const newDeliveryErrors = getDeliveryFieldErrors(delivery)
     setCustomerErrors(newCustomerErrors)
     setDeliveryErrors(newDeliveryErrors)
@@ -98,7 +119,7 @@ export function CheckoutPage() {
         case 'customer':
           return Object.keys(getCustomerFieldErrors(customer)).length === 0
         case 'delivery':
-          return Object.keys(getDeliveryFieldErrors(delivery)).length === 0
+          return Object.keys(getAddressFieldErrors(customer)).length === 0 && Object.keys(getDeliveryFieldErrors(delivery)).length === 0
         case 'summary':
           return items.length > 0
         case 'whatsapp':
@@ -113,7 +134,10 @@ export function CheckoutPage() {
   // through the form. Each handler only ever touches its own step's own error slice.
   const handleCustomerBlur = useCallback(
     (field: keyof CustomerInfo) => {
-      setCustomerErrors((prev) => ({ ...prev, [field]: getCustomerFieldErrors(customer)[field] }))
+      const errors = ['address', 'pinCode', 'googleLocation'].includes(field)
+        ? getAddressFieldErrors(customer)
+        : getCustomerFieldErrors(customer)
+      setCustomerErrors((prev) => ({ ...prev, [field]: errors[field] }))
     },
     [customer],
   )
@@ -272,7 +296,6 @@ export function CheckoutPage() {
               customer={customer}
               errors={customerErrors}
               onChange={handleCustomerChange}
-              onLocationSelect={handleLocationSelect}
               onBlur={handleCustomerBlur}
             />
             <Button
@@ -299,8 +322,14 @@ export function CheckoutPage() {
           >
             <DeliveryDetailsStep
               delivery={delivery}
+              customer={customer}
               minDate={minDate}
+              maxDate={maxDate}
               errors={deliveryErrors}
+              customerErrors={customerErrors}
+              onCustomerChange={handleCustomerChange}
+              onLocationSelect={handleLocationSelect}
+              onCustomerBlur={handleCustomerBlur}
               onDateChange={handleDateChange}
               onTimeChange={handleTimeChange}
               onBlur={handleDeliveryBlur}
