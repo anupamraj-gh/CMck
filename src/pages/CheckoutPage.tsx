@@ -66,8 +66,37 @@ function getDeliveryFieldErrors(delivery: DeliveryInfo): Partial<Record<keyof De
       errors.preferredDate = 'Please choose a date within the next 7 days'
     }
   }
-  if (!delivery.preferredTime) errors.preferredTime = 'Please choose a delivery time'
+  if (!delivery.preferredTime) {
+    errors.preferredTime = 'Please choose a delivery time'
+  } else if (isTodayInIndia(delivery.preferredDate) && hasAfternoonDeliveryCutoffPassed() && isAfternoonDeliverySlot(delivery.preferredTime)) {
+    errors.preferredTime = 'The 3:00 PM – 6:00 PM slot is no longer available for today. Please choose another time.'
+  }
   return errors
+}
+
+function getIndiaDateTime(): { date: string; hour: number } {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date())
+  const part = (type: string) => parts.find((value) => value.type === type)?.value ?? ''
+  return { date: `${part('year')}-${part('month')}-${part('day')}`, hour: Number(part('hour')) }
+}
+
+function isTodayInIndia(date: string): boolean {
+  return date === getIndiaDateTime().date
+}
+
+function hasAfternoonDeliveryCutoffPassed(): boolean {
+  return getIndiaDateTime().hour >= 16
+}
+
+function isAfternoonDeliverySlot(slot: string): boolean {
+  return slot.startsWith('3:00 PM')
 }
 
 function formatDateInputValue(date: Date): string {

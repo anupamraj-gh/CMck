@@ -51,6 +51,9 @@ export const DeliveryDetailsStep = memo(function DeliveryDetailsStep({
   onBlur,
 }: DeliveryDetailsStepProps) {
   const deliveryTimeSlots = useContent().deliveryTimeSlots
+  const indiaDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+  const indiaHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' }).format(new Date()))
+  const afternoonSlotUnavailable = delivery.preferredDate === indiaDate && indiaHour >= 16
   const [isMapOpen, setIsMapOpen] = useState(false)
 
   return (
@@ -107,7 +110,7 @@ export const DeliveryDetailsStep = memo(function DeliveryDetailsStep({
             </SelectTrigger>
             <SelectContent>
               {deliveryTimeSlots.map((slot) => (
-                <SelectItem key={slot} value={slot}>
+                <SelectItem key={slot} value={slot} disabled={afternoonSlotUnavailable && slot.startsWith('3:00 PM')}>
                   {slot}
                 </SelectItem>
               ))}
