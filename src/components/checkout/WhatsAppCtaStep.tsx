@@ -54,14 +54,14 @@ export const WhatsAppCtaStep = memo(function WhatsAppCtaStep({ grandTotal, isSub
               className="inline-flex items-center gap-2"
             >
               <MessageCircle className="h-5 w-5" />
-              Pay Now via WhatsApp
+              Continue to WhatsApp
             </motion.span>
           )}
         </AnimatePresence>
       </Button>
 
       <p className="text-xs text-ink-soft text-center mt-4 inline-flex items-center justify-center gap-1 w-full">
-        Your invoice downloads to this device. Attach the PDF in WhatsApp before sending your order.
+        Share the invoice PDF and order message from your device’s share menu. If file sharing isn’t supported, the invoice downloads and you can attach it in WhatsApp.
         <HeartDoodle className="h-3.5 w-3.5 text-pink-deep shrink-0" />
       </p>
 
