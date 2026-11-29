@@ -18,6 +18,11 @@ import { isWithinDeliveryArea } from '@/lib/deliveryArea'
 import { EDITORIAL_STRINGS } from '@/config/editorialStrings'
 import type { CustomerInfo, DeliveryInfo, Order } from '@/types'
 
+const ALLOWED_DELIVERY_PIN_CODES = new Set([
+  '560001', '560004', '560011', '560027', '560029', '560030', '560034', '560038',
+  '560041', '560068', '560076', '560078', '560100', '560102', '560103',
+])
+
 /**
  * Pure, single-source field validators for each step — reused by both `validate()` (the real gate
  * before placing an order) and `isStepValid()` (the read-only check that drives each step's
@@ -35,7 +40,9 @@ function getCustomerFieldErrors(customer: CustomerInfo): Partial<Record<keyof Cu
 function getAddressFieldErrors(customer: CustomerInfo): Partial<Record<keyof CustomerInfo, string>> {
   const errors: Partial<Record<keyof CustomerInfo, string>> = {}
   if (!customer.address.trim()) errors.address = 'Please enter your delivery address'
-  if (!customer.pinCode.trim() || !/^\d{6}$/.test(customer.pinCode)) errors.pinCode = 'Enter a valid 6-digit PIN'
+  if (!/^\d{6}$/.test(customer.pinCode) || !ALLOWED_DELIVERY_PIN_CODES.has(customer.pinCode)) {
+    errors.pinCode = 'Delivery is available only to the listed PIN codes within 15 km of Udupi Garden, Bengaluru.'
+  }
   if (!customer.googleLocation?.trim()) {
     errors.googleLocation = 'Please choose your location on the map'
   } else if (!isWithinDeliveryArea(customer.googleLocation, customer.googleLocationDrivingDistanceMeters)) {
@@ -150,6 +157,20 @@ export function CheckoutPage() {
   )
 
   const checkoutFlow = useCheckoutFlow({ isStepValid })
+
+  const handleContinueCustomer = useCallback(() => {
+    const errors = getCustomerFieldErrors(customer)
+    setCustomerErrors((prev) => ({ ...prev, ...errors }))
+    if (Object.keys(errors).length === 0) checkoutFlow.goNext()
+  }, [customer, checkoutFlow])
+
+  const handleContinueDelivery = useCallback(() => {
+    const addressErrors = getAddressFieldErrors(customer)
+    const dateErrors = getDeliveryFieldErrors(delivery)
+    setCustomerErrors((prev) => ({ ...prev, ...addressErrors }))
+    setDeliveryErrors(dateErrors)
+    if (Object.keys(addressErrors).length === 0 && Object.keys(dateErrors).length === 0) checkoutFlow.goNext()
+  }, [customer, delivery, checkoutFlow])
 
   // A step is "active" whenever it's the current one — even if already marked complete, so
   // editing a previous step re-expands its full form without losing any of its data (the data
@@ -301,8 +322,7 @@ export function CheckoutPage() {
             <Button
               variant="coral"
               className="mt-6"
-              onClick={checkoutFlow.goNext}
-              disabled={!isStepValid('customer')}
+              onClick={handleContinueCustomer}
             >
               Next, delivery details
               <ArrowRight className="h-4 w-4" />
@@ -337,8 +357,7 @@ export function CheckoutPage() {
             <Button
               variant="coral"
               className="mt-6"
-              onClick={checkoutFlow.goNext}
-              disabled={!isStepValid('delivery')}
+              onClick={handleContinueDelivery}
             >
               Show me the order
               <ArrowRight className="h-4 w-4" />

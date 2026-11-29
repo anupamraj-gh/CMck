@@ -29,6 +29,7 @@ export const CustomerInformationStep = memo(function CustomerInformationStep({
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div className="sm:col-span-2">
         <Label htmlFor="fullName">Full Name *</Label>
+        {errors.fullName && <p id="fullName-error" role="alert" className="text-coral-deep text-xs font-bold mt-1">{errors.fullName}</p>}
         <Input
           id="fullName"
           value={customer.fullName}
@@ -39,15 +40,11 @@ export const CustomerInformationStep = memo(function CustomerInformationStep({
           aria-invalid={!!errors.fullName}
           aria-describedby={errors.fullName ? 'fullName-error' : undefined}
         />
-        {errors.fullName && (
-          <p id="fullName-error" role="alert" className="text-coral-deep text-xs font-bold mt-1">
-            {errors.fullName}
-          </p>
-        )}
       </div>
 
       <div className="sm:col-span-2">
         <Label htmlFor="mobile">Mobile Number *</Label>
+        {errors.mobileNumber && <p id="mobile-error" role="alert" className="text-coral-deep text-xs font-bold mt-1">{errors.mobileNumber}</p>}
         <Input
           id="mobile"
           value={customer.mobileNumber}
@@ -59,11 +56,6 @@ export const CustomerInformationStep = memo(function CustomerInformationStep({
           aria-invalid={!!errors.mobileNumber}
           aria-describedby={errors.mobileNumber ? 'mobile-error' : undefined}
         />
-        {errors.mobileNumber && (
-          <p id="mobile-error" role="alert" className="text-coral-deep text-xs font-bold mt-1">
-            {errors.mobileNumber}
-          </p>
-        )}
       </div>
 
     </div>
