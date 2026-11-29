@@ -283,7 +283,11 @@ function FeaturedOfferCard() {
           <div
             role="img"
             aria-label={productGridContent.launchOfferImageAlt}
-            className="relative grid aspect-[4/3] grid-cols-2 grid-rows-2 gap-1 overflow-hidden rounded bg-lavender-deep transition-transform duration-700 group-hover:scale-105"
+            className={`relative grid overflow-hidden rounded bg-lavender-deep transition-transform duration-700 group-hover:scale-105 ${
+              productGridContent.launchOfferImages.length === 1
+                ? 'aspect-[3/4] grid-cols-1 grid-rows-1'
+                : 'aspect-[4/3] grid-cols-2 grid-rows-2 gap-1'
+            }`}
           >
             {productGridContent.launchOfferImages.map((image) => (
               <img key={image} src={image} alt="" loading="lazy" className="h-full w-full object-cover" />

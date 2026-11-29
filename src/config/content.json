@@ -50,12 +50,7 @@
     "description": "Five handcrafted masterpieces, pinned up just for you. Watch the recipe, customize your order, and taste the difference.",
     "launchOfferHeadline": "A Sweet Little Combo to Celebrate Our Launch",
     "launchOfferDescription": "Discover a little launch-day magic with our thoughtfully curated treat combos.",
-    "launchOfferImages": [
-      "/homemade-tiramisu-pure-joy.png",
-      "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=480&h=360&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=480&h=360&fit=crop&q=80",
-      "https://images.pexels.com/photos/8599576/pexels-photo-8599576.jpeg?w=480&h=360&fit=crop"
-    ],
+    "launchOfferImages": ["/IMG_20261129_085520.jpg"],
     "launchOfferImageAlt": "A launch combo featuring Signature Tiramisu, cookies, brookies, and cream cheese buns.",
     "chefsRecommendationId": "cookie-collection",
     "chefsRecommendationNote": "made fresh daily!",
