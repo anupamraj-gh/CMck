@@ -107,12 +107,15 @@ function isLaunchOffer(value: unknown): boolean {
 }
 
 function setContent(content: ContentConfig) {
-  const contentJson = JSON.stringify(content)
+  // Delivery windows are configured in the app's checked-in content. Older remote content can
+  // still contain stale slots, so don't let a remote sync replace the current checkout choices.
+  const contentWithCurrentDeliverySlots = { ...content, deliveryTimeSlots: raw.deliveryTimeSlots }
+  const contentJson = JSON.stringify(contentWithCurrentDeliverySlots)
   if (contentJson === currentContentJson) return
 
-  CONTENT = content
-  SITE_CONFIG = content.site
-  DELIVERY_TIME_SLOTS = content.deliveryTimeSlots
+  CONTENT = contentWithCurrentDeliverySlots
+  SITE_CONFIG = contentWithCurrentDeliverySlots.site
+  DELIVERY_TIME_SLOTS = contentWithCurrentDeliverySlots.deliveryTimeSlots
   currentContentJson = contentJson
   contentListeners.forEach((listener) => listener())
 }

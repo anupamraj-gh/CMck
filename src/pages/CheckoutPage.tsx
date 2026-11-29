@@ -57,9 +57,12 @@ function getDeliveryFieldErrors(delivery: DeliveryInfo): Partial<Record<keyof De
     errors.preferredDate = 'Please choose a delivery date'
   } else {
     const today = new Date()
+    const minDate = formatDateInputValue(today)
     const maxDeliveryDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7)
     const maxDate = formatDateInputValue(maxDeliveryDate)
-    if (delivery.preferredDate > maxDate) {
+    if (delivery.preferredDate < minDate) {
+      errors.preferredDate = 'Please choose today or a future date'
+    } else if (delivery.preferredDate > maxDate) {
       errors.preferredDate = 'Please choose a date within the next 7 days'
     }
   }
@@ -340,8 +343,14 @@ export function CheckoutPage() {
             summary={`${delivery.preferredDate} · ${delivery.preferredTime}`}
             onEdit={handleEditDelivery}
           >
-            <DeliveryDetailsStep
-              delivery={delivery}
+              <DeliveryDetailsStep
+              delivery={{
+                ...delivery,
+                preferredDate:
+                  delivery.preferredDate >= minDate && delivery.preferredDate <= maxDate
+                    ? delivery.preferredDate
+                    : '',
+              }}
               customer={customer}
               minDate={minDate}
               maxDate={maxDate}
