@@ -235,7 +235,7 @@
         "id": "bundle-1",
         "name": "The Ember & Cream Box",
         "price": 499,
-        "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=320&h=320&fit=crop&q=80",
+        "image": "/IMG_20261129_085520.jpg.jpeg",
         "imageAlt": "Freshly baked chocolate cookies",
         "contents": [
           "2 x Rugtoora Ember cookies",
@@ -247,7 +247,7 @@
         "id": "bundle-2",
         "name": "The Cozy Crave Duo",
         "price": 399,
-        "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=320&h=320&fit=crop&q=80",
+        "image": "/IMG_20261129_085520.jpg.jpeg",
         "imageAlt": "Rich chocolate brownie",
         "contents": [
           "1 x Korean Cream Cheese Bun",
@@ -258,7 +258,7 @@
         "id": "bundle-3",
         "name": "The Grand Craving Box",
         "price": 999,
-        "image": "/homemade-tiramisu-pure-joy.png",
+        "image": "/IMG_20261129_085520.jpg.jpeg",
         "imageAlt": "Signature Tiramisu",
         "contents": [
           "1 x Signature Tiramisu",
