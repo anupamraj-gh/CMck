@@ -31,12 +31,12 @@ If you are developing a production application, we recommend enabling type-aware
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
 
-## Updating site content without redeploying
+## Site content
 
-The app can load its content from Google Sheets at runtime. The bundled
-`src/config/content.json` remains the fallback if the remote endpoint is not
-configured or cannot be reached. Open tabs check the sheet about once a minute
-and re-render when valid content changes.
+The site currently uses the bundled `src/config/content.json` as its only
+content source. Spreadsheet sync is paused; edit this file and redeploy to
+publish content changes. The Google Sheets integration instructions below are
+retained for when spreadsheet sync is re-enabled.
 
 ### Prepare the sheet
 
@@ -75,10 +75,11 @@ and re-render when valid content changes.
    remains the search provider when the map falls back to Leaflet. Do not commit
    the key.
 
-### Connect the app
+### Re-enable spreadsheet sync later
 
-Set `VITE_CONTENT_URL` to the copied web app URL in local `.env.local`. The
-GitHub Pages workflow also supplies this URL during production builds:
+To resume spreadsheet sync, restore the `RemoteContentSync` component in
+`src/App.tsx`, then set `VITE_CONTENT_URL` to the copied web app URL in local
+`.env.local` and in the GitHub Pages build workflow:
 
 ```env
 VITE_CONTENT_URL=https://script.google.com/macros/s/AKfycbwAMioSYvyC1TCaaehRdKNEXujOA_8FWf0p2ZY1AkuYPy3WSjPKmG5lmrlVqPzSVv51/exec

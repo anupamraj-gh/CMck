@@ -5,12 +5,10 @@ import { HomePage } from '@/pages/HomePage'
 import { ProductPage } from '@/pages/ProductPage'
 import { CheckoutPage } from '@/pages/CheckoutPage'
 import { LaunchOfferPage } from '@/pages/LaunchOfferPage'
-import { RemoteContentSync } from '@/components/RemoteContentSync'
 
 export default function App() {
   return (
     <>
-      <RemoteContentSync />
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
           <Routes>
