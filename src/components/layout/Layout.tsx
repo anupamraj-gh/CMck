@@ -3,6 +3,7 @@ import { useLocation, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { FloatingMenuButton } from './FloatingMenuButton'
 import { useContent } from '@/config/content'
 import { FloatingKitchenTray } from '@/components/tray/FloatingKitchenTray'
 import { FlyingCardsLayer } from '@/components/tray/FlyingCardsLayer'
@@ -82,6 +83,7 @@ export function Layout() {
           </AnimatePresence>
         </main>
         {sections.footer && <Footer />}
+        <FloatingMenuButton />
         <FloatingKitchenTray />
       </div>
       <FlyingCardsLayer />
