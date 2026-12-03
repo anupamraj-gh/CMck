@@ -276,7 +276,7 @@
       "name": "Signature Tiramisu",
       "shortDescription": "Crafted with pure honey for deeper flavor.",
       "description": "Our signature tiramisu are freshly prepared only after you place your order, so you receive them fresh from our kitchen.",
-      "basePrice": 345,
+      "basePrice": 234,
       "image": "/homemade-tiramisu-pure-joy.png",
       "heroImage": "/homemade-tiramisu-pure-joy.png",
       "videoUrl": "https://videos.pexels.com/video-files/20685100/20685100-uhd_2560_1440_25fps.mp4",
@@ -301,111 +301,10 @@
         "Homemade Whiped Cream",
         "Homemade Mascarpone Cheese"
       ],
-      "preparationSteps": [
-        {
-          "step": 1,
-          "title": "Prepare the Batter",
-          "description": "Cream butter and sugar until light and fluffy. Add eggs one at a time, then fold in sifted flour and cocoa."
-        },
-        {
-          "step": 2,
-          "title": "Bake the Layers",
-          "description": "Divide batter into pans and bake at 175°C for 25-30 minutes until a toothpick comes out clean."
-        },
-        {
-          "step": 3,
-          "title": "Make the Frosting",
-          "description": "Whip fresh cream with vanilla and melted chocolate to create our signature silky frosting."
-        },
-        {
-          "step": 4,
-          "title": "Assemble & Decorate",
-          "description": "Layer cakes with frosting, add fresh fruits, and finish with elegant piping and gold dust."
-        }
-      ],
-      "cookingInstructions": [
-        "Allow cake to reach room temperature before serving for best flavor.",
-        "Store refrigerated for up to 3 days in an airtight container.",
-        "Best consumed within 24 hours of delivery."
-      ],
-      "servingSuggestions": "Pair with a scoop of vanilla ice cream or fresh berries. Perfect for celebrations of 8-10 guests.",
+      "preparationSteps":[],
+      "cookingInstructions": [],
+      "servingSuggestions": "",
       "customizations": [
-        {
-          "id": "base-flavor",
-          "label": "Base Flavor",
-          "type": "radio",
-          "options": [
-            {
-              "id": "chocolate",
-              "label": "Rich Chocolate",
-              "priceModifier": 0
-            },
-            {
-              "id": "vanilla",
-              "label": "Madagascar Vanilla",
-              "priceModifier": 0
-            },
-            {
-              "id": "red-velvet",
-              "label": "Red Velvet",
-              "priceModifier": 100
-            },
-            {
-              "id": "carrot",
-              "label": "Spiced Carrot",
-              "priceModifier": 80
-            }
-          ]
-        },
-        {
-          "id": "frosting",
-          "label": "Frosting",
-          "type": "radio",
-          "options": [
-            {
-              "id": "buttercream",
-              "label": "Classic Buttercream",
-              "priceModifier": 0
-            },
-            {
-              "id": "cream-cheese",
-              "label": "Cream Cheese",
-              "priceModifier": 50
-            },
-            {
-              "id": "ganache",
-              "label": "Dark Chocolate Ganache",
-              "priceModifier": 120
-            }
-          ]
-        },
-        {
-          "id": "toppings",
-          "label": "Toppings",
-          "type": "checkbox",
-          "options": [
-            {
-              "id": "none",
-              "label": "None",
-              "priceModifier": 0
-            },
-            {
-              "id": "berries",
-              "label": "Fresh Berries",
-              "priceModifier": 80
-            },
-            {
-              "id": "nuts",
-              "label": "Roasted Almonds",
-              "priceModifier": 60
-            },
-            {
-              "id": "gold-dust",
-              "label": "Edible Gold Dust",
-              "priceModifier": 150
-            }
-          ]
-        },
         {
           "id": "size",
           "label": "Size",
@@ -413,19 +312,15 @@
           "options": [
             {
               "id": "small",
-              "label": "6 inch (1 servings)",
-              "priceModifier": 0
+              "label": "1 servings",
+              "priceModifier": 234
             },
             {
               "id": "medium",
-              "label": "8 inch (2-3 servings)",
-              "priceModifier": 300
-            },
-            {
-              "id": "large",
-              "label": "10 inch (4-5 servings)",
-              "priceModifier": 600
+              "label": "2-3 servings",
+              "priceModifier": 345
             }
+
           ]
         },
         {
@@ -577,8 +472,8 @@
       "shortDescription": "A decadent cookie with a rich, fudgy brownie core, naturally sweetened with honey and dates.",
       "description": "Meet Rugtoora Ember, a cookie with a delicious surprise at its heart! Baked with a rich, fudgy brownie filling at its core, every bite brings together the irresistible flavours and aroma of a cookie and brownie. We use honey and dates instead of sugar at every step, from crafting the cookie and brownie filling to sweetening our Secret Blend Cream Dip with honey. Pair it with our Secret Blend Cream Dip for an indulgent combination of rich brownie goodness and sweet, creamy flavour. Made with quality ingredients and handcrafted with care, this is a treat made to make every bite memorable.",
       "basePrice": 98,
-      "image": "/Red Velvet Cookies_ Craving Manager,Brookie_ Rich, Fudgy, Irresistible,Cheesy Buns Craving Board/Red Velvet Cookies_ Craving Manager.webp",
-      "heroImage": "/Red Velvet Cookies_ Craving Manager,Brookie_ Rich, Fudgy, Irresistible,Cheesy Buns Craving Board/Red Velvet Cookies_ Craving Manager.webp",
+      "image": "/Rugtoora Ember Cookie Delight.png",
+      "heroImage": "/Rugtoora Ember Cookie Delight.png",
       "videoUrl": "",
       "videoPoster": "",
       "highlights": [
